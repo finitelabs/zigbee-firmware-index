@@ -102,7 +102,7 @@ typing-extensions==4.16.0
     #   zigpy
 urllib3==2.8.0
     # via botocore
-uvicorn==0.54.0
+uvicorn==0.55.0
     # via -r requirements.in
 voluptuous==0.16.0
     # via zigpy
