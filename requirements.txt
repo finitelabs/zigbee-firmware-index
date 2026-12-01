@@ -76,7 +76,7 @@ pycparser==3.12
     # via cffi
 python-dateutil==2.9.0.post0
     # via botocore
-python-multipart==0.0.32
+python-multipart==0.0.34
     # via -r requirements.in
 pyyaml==6.0.3
     # via -r requirements.in
