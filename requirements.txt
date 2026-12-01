@@ -78,7 +78,7 @@ python-dateutil==2.9.0.post0
     # via botocore
 python-multipart==0.0.32
     # via -r requirements.in
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via -r requirements.in
 referencing==0.37.0
     # via
