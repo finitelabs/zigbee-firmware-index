@@ -2,5 +2,5 @@
 -c requirements.txt
 
 black
-httpx
+httpx2
 pytest
