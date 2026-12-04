@@ -108,5 +108,5 @@ voluptuous==0.16.0
     # via zigpy
 yarl==1.25.1
     # via aiohttp
-zigpy==2.4.1
+zigpy==2.5.1
     # via -r requirements.in
