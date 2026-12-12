@@ -13,8 +13,6 @@ jobs:
   check:
     if: vars.OTA_CHECK_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-26.04
-    env:
-      WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
     steps:
       - name: Checkout
@@ -44,8 +42,11 @@ jobs:
           SIGNING_KEY_PUB: ${{ vars.SIGNING_KEY_PUB }}
 
       - name: Post the problems to Discord
-        if: failure() && env.WEBHOOK != ''
+        if: failure()
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
+          [ -n "$WEBHOOK" ] || exit 0
           jq -n --arg c "Firmware index check failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
           $(cat problems.txt 2>/dev/null)" '{content: $c}' \
             | curl -fsS -H 'Content-Type: application/json' -d @- "$WEBHOOK"
