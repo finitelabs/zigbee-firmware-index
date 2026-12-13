@@ -5,44 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{% block title %}Firmware index{% endblock %}</title>
+<script>
+{ const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; }
+</script>
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f5f5f7; --surface: #ffffff; --surface-hover: #f7f8fa; --nest: #f0f2f6;
-  --border: #d1d5db; --line: #e5e7eb; --text: #1a1a1a; --text-muted: #6b7280;
-  --accent: #2563eb; --accent-hover: #1d4ed8; --danger: #dc2626;
-  --primary: #2563eb; --primary-hover: #1d4ed8; --focus: #bfdbfe;
-  --danger-border: #f0c4c4; --danger-hover: #fef2f2;
-  --note-bg: #eff6ff; --note-border: #bfdbfe; --note-text: #1e40af;
-  --warn-bg: #fffbeb; --warn-border: #fde68a; --warn-text: #92400e;
-  --ok-bg: #dcfce7; --ok-text: #15803d;
-  --pend-bg: #fef3c7; --pend-text: #b45309;
-  --bad-bg: #fee2e2; --bad-text: #b91c1c;
-  --info-bg: #f1f5f9; --info-text: #475569;
-  --blue-bg: #dbeafe; --blue-text: #1e40af;
-  --tag-text: #374151; --tip-bg: #1f2937; --tip-text: #ffffff;
-  --radius: 6px; --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --bg: light-dark(#f5f5f7, #0f1115); --surface: light-dark(#ffffff, #181b21); --surface-hover: light-dark(#f7f8fa, #1f232a); --nest: light-dark(#f0f2f6, #13161b);
+  --border: light-dark(#d1d5db, #2c313a); --line: light-dark(#e5e7eb, #23272e); --text: light-dark(#1a1a1a, #e5e7eb); --text-muted: light-dark(#6b7280, #9ca3af);
+  --accent: light-dark(#2563eb, #6ea8fe); --accent-hover: light-dark(#1d4ed8, #93c0ff); --danger: light-dark(#dc2626, #f87171);
+  --primary: #2563eb; --primary-hover: #1d4ed8; --focus: light-dark(#bfdbfe, #1e3a8a);
+  --danger-border: light-dark(#f0c4c4, #5f2a2a); --danger-hover: light-dark(#fef2f2, rgba(239,68,68,0.10));
+  --note-bg: light-dark(#eff6ff, rgba(59,130,246,0.12)); --note-border: light-dark(#bfdbfe, #1e3a5f); --note-text: light-dark(#1e40af, #93c5fd);
+  --warn-bg: light-dark(#fffbeb, rgba(245,158,11,0.10)); --warn-border: light-dark(#fde68a, #5b4413); --warn-text: light-dark(#92400e, #fcd34d);
+  --ok-bg: light-dark(#dcfce7, rgba(34,197,94,0.14)); --ok-text: light-dark(#15803d, #4ade80);
+  --pend-bg: light-dark(#fef3c7, rgba(245,158,11,0.14)); --pend-text: light-dark(#b45309, #fbbf24);
+  --bad-bg: light-dark(#fee2e2, rgba(239,68,68,0.14)); --bad-text: light-dark(#b91c1c, #f87171);
+  --info-bg: light-dark(#f1f5f9, rgba(148,163,184,0.14)); --info-text: light-dark(#475569, #cbd5e1);
+  --blue-bg: light-dark(#dbeafe, rgba(59,130,246,0.18)); --blue-text: light-dark(#1e40af, #93c5fd);
+  --tag-text: light-dark(#374151, #d1d5db); --tip-bg: light-dark(#1f2937, #374151); --tip-text: light-dark(#ffffff, #f9fafb);
+  --radius: 6px; --shadow: 0 1px 3px light-dark(rgba(0,0,0,0.08), rgba(0,0,0,0.5));
   --h: 32px; --h-sm: 24px; --gap: 16px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1115; --surface: #181b21; --surface-hover: #1f232a; --nest: #13161b;
-    --border: #2c313a; --line: #23272e; --text: #e5e7eb; --text-muted: #9ca3af;
-    --accent: #6ea8fe; --accent-hover: #93c0ff; --danger: #f87171;
-    --focus: #1e3a8a; --danger-border: #5f2a2a; --danger-hover: rgba(239,68,68,0.10);
-    --note-bg: rgba(59,130,246,0.12); --note-border: #1e3a5f; --note-text: #93c5fd;
-    --warn-bg: rgba(245,158,11,0.10); --warn-border: #5b4413; --warn-text: #fcd34d;
-    --ok-bg: rgba(34,197,94,0.14); --ok-text: #4ade80;
-    --pend-bg: rgba(245,158,11,0.14); --pend-text: #fbbf24;
-    --bad-bg: rgba(239,68,68,0.14); --bad-text: #f87171;
-    --info-bg: rgba(148,163,184,0.14); --info-text: #cbd5e1;
-    --blue-bg: rgba(59,130,246,0.18); --blue-text: #93c5fd;
-    --tag-text: #d1d5db; --tip-bg: #374151; --tip-text: #f9fafb;
-    --shadow: 0 1px 3px rgba(0,0,0,0.5);
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 html, body { overflow-x: clip; }
@@ -54,12 +42,18 @@ code, .mono { font-family: var(--mono); font-size: 12px; }
 
 .top { background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 5; }
 .top .in { display: flex; align-items: stretch; gap: 4px; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.tabs { display: flex; align-items: stretch; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; padding-right: 18px; white-space: nowrap; }
 .brand .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
 .tab { display: flex; align-items: center; padding: 12px 14px; border-bottom: 2px solid transparent; color: var(--text-muted); font-weight: 500; }
 .tab:hover { color: var(--text); text-decoration: none; }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-.who { margin-left: auto; display: flex; align-items: center; color: var(--text-muted); font-size: 12px; }
+.who { margin-left: auto; padding-left: 16px; display: flex; align-items: center; color: var(--text-muted); font-size: 12px; }
+.theme { display: inline-flex; align-self: center; flex: none; margin-left: 12px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.theme button { height: var(--h-sm); padding: 0 9px; border: 0; border-radius: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; }
+.theme button + button { border-left: 1px solid var(--border); }
+.theme button:hover { color: var(--text); }
+.theme button[aria-pressed="true"] { background: var(--blue-bg); color: var(--blue-text); font-weight: 600; }
 
 main { max-width: 1180px; margin: 0 auto; padding: 20px; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gap); flex-wrap: wrap; margin-bottom: var(--gap); }
@@ -176,8 +170,10 @@ details[open] > summary::before { transform: rotate(90deg); }
   .rows .row { grid-template-columns: 1fr; }
   .rows .side { justify-content: flex-start; }
   .rows .size { min-width: 0; text-align: left; }
-  .top .in { overflow-x: auto; padding: 0 12px; }
+  .top .in { flex-wrap: wrap; padding: 8px 12px 0; }
+  .tabs { order: 1; flex-basis: 100%; }
   .who { display: none; }
+  .theme { margin-left: auto; }
   main { padding: 14px 12px; }
   .cards { grid-template-columns: 1fr; }
 }
@@ -187,13 +183,20 @@ details[open] > summary::before { transform: rotate(90deg); }
 {% set path = request.url.path %}
 <header class="top"><div class="in">
 <div class="brand"><span class="dot"></span>Firmware index</div>
+<nav class="tabs">
 <a class="tab{% if path == '/' or path.startswith('/runs') %} active{% endif %}" href="/">Runs</a>
 <a class="tab{% if path.startswith('/sources') %} active{% endif %}" href="/sources">Sources</a>
 <a class="tab{% if path.startswith('/images') %} active{% endif %}" href="/images">Images</a>
 <a class="tab{% if path.startswith('/rules') %} active{% endif %}" href="/rules">Rules</a>
 <a class="tab{% if path.startswith('/uploads') %} active{% endif %}" href="/uploads">Uploads</a>
 <a class="tab{% if path.startswith('/audit') %} active{% endif %}" href="/audit">Audit</a>
+</nav>
 <span class="who">{{ user }}</span>
+<div class="theme" role="group" aria-label="Theme">
+<button type="button" data-theme-choice="system">System</button>
+<button type="button" data-theme-choice="light">Light</button>
+<button type="button" data-theme-choice="dark">Dark</button>
+</div>
 </div></header>
 <main>
 {% if message %}<div class="note">{{ message }}</div>{% endif %}
@@ -233,6 +236,21 @@ document.querySelectorAll("[data-copy]").forEach(function (b) {
 document.querySelectorAll("[data-close]").forEach(function (b) {
   b.addEventListener("click", function () { document.getElementById(b.dataset.close).hidden = true; });
 });
+function showTheme() {
+  var t = document.documentElement.dataset.theme || "system";
+  document.querySelectorAll("[data-theme-choice]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeChoice === t)); });
+}
+document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = b.dataset.themeChoice;
+    if (t === "system") { delete document.documentElement.dataset.theme; localStorage.removeItem("theme"); }
+    else { document.documentElement.dataset.theme = t; localStorage.setItem("theme", t); }
+    showTheme();
+  });
+});
+showTheme();
+var activeTab = document.querySelector(".tab.active");
+if (activeTab) activeTab.scrollIntoView({ block: "nearest", inline: "nearest" });
 </script>
 </body>
 </html>
