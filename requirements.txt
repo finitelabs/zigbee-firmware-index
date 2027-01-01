@@ -76,7 +76,7 @@ pycparser==3.12
     # via cffi
 python-dateutil==2.9.0.post0
     # via botocore
-python-multipart==0.0.34
+python-multipart==0.0.37
     # via -r requirements.in
 pyyaml==6.0.4
     # via -r requirements.in
@@ -94,7 +94,7 @@ serialx==1.15.1
     # via zigpy
 six==1.17.0
     # via python-dateutil
-starlette==1.10.0
+starlette==1.11.2
     # via -r requirements.in
 typing-extensions==4.16.0
     # via
@@ -102,11 +102,11 @@ typing-extensions==4.16.0
     #   zigpy
 urllib3==2.8.0
     # via botocore
-uvicorn==0.55.0
+uvicorn==0.58.0
     # via -r requirements.in
 voluptuous==0.16.0
     # via zigpy
 yarl==1.25.1
     # via aiohttp
-zigpy==2.5.1
+zigpy==2.5.2
     # via -r requirements.in

@@ -20,9 +20,9 @@ h11==0.16.0
     # via
     #   -c requirements.txt
     #   httpcore2
-httpcore2==2.18.0
+httpcore2==2.18.4
     # via httpx2
-httpx2==2.18.0
+httpx2==2.18.4
     # via -r requirements-dev.in
 idna==3.20
     # via
