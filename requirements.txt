@@ -94,7 +94,7 @@ serialx==1.15.1
     # via zigpy
 six==1.17.0
     # via python-dateutil
-starlette==1.10.0
+starlette==1.11.2
     # via -r requirements.in
 typing-extensions==4.16.0
     # via
